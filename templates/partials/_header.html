@@ -1,0 +1,23 @@
+{% load static %}
+<header class="header">
+  <div style="width:149px;height:23px;margin-right:16px;">
+    <img src="{% static 'imgfolder/logo.png' %}" alt="">
+  </div>
+  <div class="search">
+    <input id="search" type="search" list="search-suggestions" placeholder="Поиск по сайту" autocomplete="off"/>
+    <datalist id="search-suggestions">
+      <option value="Кирпич"><option value="фасад"><option value="камень">
+    </datalist>
+  </div>
+  <div class="nav-list">
+    <li><a href="{% url 'products' %}" class="nav-link"><p class="text-nav">Продукция</p></a></li>
+    <li><a href="#" class="nav-link"><p class="text-nav">клининг</p></a></li>
+    <li><a href="#" class="nav-link"><p class="text-nav">вопросы-ответы</p></a></li>
+    <li><a href="{% url 'contacts' %}" class="nav-link"><p class="text-nav">контакты</p></a></li>
+  </div>
+  <div style="display:flex;flex-direction:row;gap:8px;">
+    <button class="buttons"><img src="{% static 'imgfolder/header1.svg' %}" alt=""></button>
+    <button class="buttons"><img src="{% static 'imgfolder/header2.svg' %}" alt=""></button>
+    <button class="buttons"><img src="{% static 'imgfolder/header3.svg' %}" alt=""></button>
+  </div>
+</header>

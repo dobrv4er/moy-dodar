@@ -1,0 +1,276 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>Document</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% include 'partials/_styles.html' %}
+ 
+</head>
+<body>
+  <div class="container" style="min-width: 1400px;padding: 0;">
+    <header class="header">
+      <div style="width: 149px;height: 23px;margin-right: 16px; ;"><img src="{% static 'imgfolder/logo.png' %}" alt="logo"></div>
+      <div class="search">
+        <input id="search" type="search" list="search-suggestions" placeholder="Поиск по сайту" autocomplete="off"/>
+        <datalist id="search-suggestions">
+          <option value="Кирпич">
+          <option value="фасад">
+          <option value="камень">
+      </datalist>
+      </div>
+      <div class="nav-list">
+        <li><a href="{% url 'products' %}" class="nav-link"><p class="text-nav">Продукция</p></a></li>
+        <li><a href="#" class="nav-link"><p class="text-nav">клининг</p></a></li>
+        <li><a href="#" class="nav-link"><p class="text-nav">вопросы-ответы</p></a></li>
+        <li><a href="{% url 'contacts' %}" class="nav-link"><p class="text-nav">контакты</p></a></li>
+      </div>
+      <div style="display: flex;flex-direction: row;gap: 8px;">
+        <button class="buttons"><img src="{% static 'imgfolder/header1.svg' %}" alt=""></button>
+        <button class="buttons"><img src="{% static 'imgfolder/header2.svg' %}" alt=""></button>
+        <button class="buttons"><img src="{% static 'imgfolder/header3.svg' %}" alt=""></button>
+      </div>
+    </header>
+    <div class="cards">
+      <div class="card"><img style="width: 232px;height: 141px; position: absolute;left: 2px;top: 60px;" src="{% static 'imgfolder/card1.png' %}" alt=""><p  class="card-text" > История торговой <br>марки Persil</p></div>
+      <div class="card"><img style="width: 154px;height: 154px;position: absolute;left: 25px;top: 32px; " src="{% static 'imgfolder/card2.png' %}" alt=""><p class="card-text">Свежесть<br> от Вернель</p></div>
+      <div class="card"><img style="width: 227px;height: 189px;" src="{% static 'imgfolder/card3.png' %}" alt=""><p class="card-text">Новинки<br>бытовой химии</p></div>
+      <div class="card"><img style="width: 246px;height: 242px;" src="{% static 'imgfolder/card4.png' %}" alt=""><p class="card-text">Товары этого<br> месяца</p></div>
+      <div class="card"><img style="width: 204px;height: 71px;position: absolute;left: 54px;top: 23px;" src="{% static 'imgfolder/card51.png' %}" alt=""><img style="width: 204px;height: 71px;position: absolute;left: 54px;top: 104px;" src="{% static 'imgfolder/card52.png' %}" alt=""><p class="card-text">Последний SALE<br>января 2025</p></div>
+    </div>
+    <div class="conteiner-slider">
+      <h1 style="font-size: 46px;font-weight: 700;line-height: 100%;color: rgba(247, 246, 251, 1);font-family: 'SGB';position: absolute;left: 75px;top: 75px;"> Бытовая химия со всего мира</h1>
+      <div style="display: flex;flex-direction: row;align-items: center; position: absolute;left: 75px;top: 100px;"><img class="" src="{% static 'imgfolder/slide.png' %}" alt=""><img  src="{% static 'imgfolder/M.png' %}" alt=""><p style=" font-family: 'SGB';font-size: 120px;font-weight: 700;line-height: 120%;color: rgba(250, 214, 86, 1);">ой </p><img  src="{% static 'imgfolder/D.png' %}" alt=""><p class="gradient-text">одыр </p></div>
+      <p style="font-family: 'Muller-Regular';font-size: 18px;color: rgba(210, 216, 252, 1);line-height: 100%;font-weight: 400;position: absolute;left: 75px;top:250px ;">Наша миссия — обеспечивать чистоту и комфорт, предлагая клиентам<br> качественные и надёжные средства, созданные с применением передовых <br>международных технологий и соответствующие современным стандартам.<br> Мы предоставляем свободу выбора, делая доступными инновационные<br> продукты, основанные на последних мировых достижениях и полностью<br> соответствующие потребностям и ожиданиям наших клиентов</p>
+      <div class="card-slider" style="position: absolute;right: 78px;top: 75px;"><p class="text-card-slider-1">Более 1000 продуктов, которые созданы для того,<br> чтобы вернуть вашему дому прежний облик и блеск,<br> доступны к заказу прямо сейчас</p>
+      <button class="text-card-slider-2" ><p >Перейти в каталог</p></button><button style="position: absolute;left: 428px;top:144px ;background: none;color: inherit;border: none;padding: 0;font: inherit;cursor: pointer;outline: inherit;"><img  src="{% static 'imgfolder/card-slider.png' %}" alt=""></button></div>
+      <div class="card-slider" style="position: absolute;right: 78px;bottom: 41px;"><P class="text-card-slider-1">Комплекс услуг в области профессиональной<br> уборки помещений</P>
+      <button class="text-card-slider-2"><p >Перейти в каталог</p></button><button style="position: absolute;left: 428px;top:144px ;background: none;color: inherit;border: none;padding: 0;font: inherit;cursor: pointer;outline: inherit;"><img  src="{% static 'imgfolder/card-slider.png' %}" alt=""></button></div>
+    <div class="slider">
+      <div class="slides">
+        <div class="slide">
+          <div class="slide-img"><img  src="{% static 'imgfolder/slide11.png' %}" alt=""><p class="slide-text">LAVABUCATO<br> средство для<br> стирки</p></div>
+          <div class="slide-img"><img  src="{% static 'imgfolder/slide11.png' %}" alt=""><p class="slide-text">LANA E<br> DELICATE<br> гель для стирки <br>шерсти и шёлка</p></div>
+          <div class="slide-img"><img  src="{% static 'imgfolder/slide11.png' %}" alt=""><p class="slide-text">Burti Color New <br>средство <br>для стирки <br>цветных тканей</p></div>
+        </div> 
+
+        <div class="slide">
+          <div class="slide-img"><img  src="{% static 'imgfolder/slide11.png' %}" alt=""><p class="slide-text">Sano Jet <br>средство для <br>чистки ванной<br> комнаты</p></div>
+          <div class="slide-img"><img  src="{% static 'imgfolder/slide11.png' %}" alt=""><p class="slide-text">Sano Antikalk WC <br>средство для<br> чистки унитазов</p></div>
+          <div class="slide-img"><img  src="{% static 'imgfolder/slide11.png' %}" alt=""><p class="slide-text">LAVABUCATO <br>COLORI <br>средство<br> для стирки</p></div>
+        </div>
+        
+        <div class="slide">
+          <div class="slide-img"><img  src="{% static 'imgfolder/slide11.png' %}" alt=""><p class="slide-text">Heltmann Kraft <br>Reiniger<br> средство для<br> снятия накипи</p></div>
+          <div class="slide-img"><img  src="{% static 'imgfolder/slide11.png' %}" alt=""><p class="slide-text">Astonish Grease <br>Lifter<br> средство для <br>чистки духовки<br> и гриля</p></div>
+          <div class="slide-img"><img  src="{% static 'imgfolder/slide11.png' %}" alt=""><p class="slide-text"> Pieras Propolinse <br>Gold<br> ополаскиватель<br> для полости рта</p></div>
+        </div>
+      
+  <div class="dots">
+          <span class="dot active" data-index="0"></span>
+          <span class="dot" data-index="1"></span>
+          <span class="dot" data-index="2"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-sections">
+    <div class="section" type="button" onclick="window.location.href='{% url 'cleaning_offices' %}'"><button class="text-section-2"><p >Перейти к разделу</p></button><p class="text-section">Уборка офисов, помещений <br>и медицинских учреждений</p><img class="section-img" src="{% static 'imgfolder/section1.png' %}" alt=""></div>
+    <div class="section"  type="button" onclick="window.location.href='{% url 'cleaning_general_pricing' %}'"><button class="text-section-2"><p >Перейти к разделу</p></button><p class="text-section">Уборка частных домов <br>и коттеджей</p><img class="section-img" src="{% static 'imgfolder/section2.png' %}" alt=""></div>
+    <div class="section" type="button" onclick="window.location.href='{% url 'products_by_category' 'bytovaya-himiya' %}'"><button class="text-section-2"><p >Перейти к разделу</p></button><p class="text-section">Товары бытовой химии</p></div>
+    <div class="section" type="button" onclick="window.location.href='{% url 'products_by_category' 'professionalnaya-himiya' %}'"><button class="text-section-2"><p >Перейти к разделу</p></button><p class="text-section">Товары профессиональной химии</p></div>
+    <div class="section" type="button" onclick="window.location.href='{% url 'products_by_category' 'hoz-inventar' %}'"><button class="text-section-2"><p >Перейти к разделу</p></button><p class="text-section">Хозяйственный инвентарь 
+универсального назначения</p></div>
+  </div>
+     {% include 'partials/_about_values.html' %}
+  <div class="text">
+    <div style="width: 332px;height: 32px;position: absolute;left: 0;top: 108px;"><p style=" font-family: 'Muller-Medium';font-size: 32px;font-weight: 500;line-height: 100%;">Мы гордимся</p></div>
+    <div style="width: 757px;height: 153px;position: absolute;left: 443px;top: 110px;display: flex;flex-direction: column;justify-content: space-between;"><p style=" font-family: 'Muller-Medium';font-size: 22px;font-weight: 500;line-height: 100%;">Мы гордимся тем, что являемся лидером на рынке импортной бытовой химии в г. Перми!</p><p style=" font-family: 'inter-regular';font-size: 22px;font-weight: 400;line-height: 100%;">Уникальный ассортимент, высокий уровень обслуживания и преданность качеству позволили нам заслужить репутацию лучшего магазина по продаже импортной бытовой химии в городе</p></div>
+    <div style="width: 360px;height: 64px;position: absolute;left: 0;top: 354px;"><p style=" font-family: 'Muller-Medium';font-size: 32px;font-weight: 500;line-height: 100%;">Почему стоит выбрать нас?</p></div>
+    <div style="width: 757px;height: 198px;position: absolute;left: 443px;top: 364px;"><p style=" font-family: 'Muller-Medium';font-size: 22px;font-weight: 500;line-height: 100%;">Более 20 лет безупречной репутации</p><p style=" font-family: 'inter-regular';font-size: 22px;font-weight: 400;line-height: 100%;">Мы работаем на базе розничного магазина с уникальным ассортиментом и гордимся доверием наших клиентов</p><p style=" font-family: 'Muller-Medium';font-size: 22px;font-weight: 500;line-height: 100%;">Большой выбор и качество обслуживания</p><p style=" font-family: 'inter-regular';font-size: 22px;font-weight: 400;line-height: 100%;">У нас есть всё для решения задач по стирке и уборке, а индивидуальный подход к каждому клиенту приятно удивит вас.</p></div>
+  </div>
+  <div class="info">
+    <div style="display: flex;flex-direction: row;align-items: center; position: absolute;left: 115px;top: 50px;"><p style=" font-family: 'SGB';font-size: 96px;font-weight: 700;line-height: 100%;color: rgba(250, 214, 86, 1);">мой </p><p class="gradient-text">додыр </p></div>
+    <div><img style="position: absolute;left: 0;bottom: 0;width:671px ;height: 600px;" src="{% static 'imgfolder/planet.png' %}" alt=""></div>
+    <div><p style="font-family: 'Muller-Regular';font-size: 18px;font-weight: 400;line-height: 100%;color: rgba(210, 216, 252, 1);position: absolute;right: 96px;top: 96px;">Мы предлагаем уникальные товары для уборки, стирки и чистки из<br> разных уголков мира. В наличии продукция из Германии, Финляндии,<br> Италии, Испании, Великобритании, Израиля, Японии и Южной Кореи.</p></div>
+    <div style="position: absolute;left: 682px;top: 223px;width: 133px;height: 121px;"><p class="big-info" >+50</p><p class="small-info">отечественных и зарубежных поставщиков</p></div>
+    <div style="position: absolute;left: 918px;top: 223px;width: 332px;height: 139px;"><p class="big-info" >с 1996 </p><p class="small-info">года налажены прочные и деловые отношения со многими ведущими отечественными и зарубежными фирмами-производителями </p></div>
+    <div style="position: absolute;left: 682px;top: 438px;width: 210px;height: 121px;"><p class="big-info" >№ 1</p><p class="small-info">лидер на рынке импортной бытовой химии по городу Перми</p></div>
+    <div style="position: absolute;left: 918px;top: 438px; width: 398px;height: 139px;"><p class="big-info" >с 2003</p><p class="small-info">году в Перми открылся специализированный магазин бытовой химии "МойДодыр", который с первых дней завоевал довериеи признание покупателей</p></div>
+  </div>
+
+<section class="contacts-wrapper">
+  <div class="contacts">
+    <div class="contacts__title">Контакты</div>
+    <div class="contacts__info">
+      <div class="contacts__item">пн–пт 11:00–20:00</div>
+      <div class="contacts__item">сб–вс 12:00–19:00</div>
+      <div class="contacts__item">Луначарского, 51</div>
+    </div>
+  </div>
+  <hr class="contacts__divider">
+</section>
+
+
+
+
+  <div class="contacts-section">
+  <div class="contacts-grid">
+    <div class="contacts-card">
+      <div class="contacts-title">Расположение</div>
+      <div class="contacts-body">
+        Луначарского, 51<br>
+        <div class="contacts-note">Доставка во все районы города</div>
+      </div>
+    </div>
+    <div class="contacts-card">
+      <div class="contacts-title">Будни</div>
+      <div class="contacts-body">
+        пн–пт 11:00–20:00 <br>
+        <div class="contacts-note">Режим работы в рабочие дни</div>
+      </div>
+    </div>
+    <div class="contacts-card">
+      <div class="contacts-title">Контактная информация</div>
+      <div class="contacts-body">
+        <a class="contacts-body" href="tel:+7(342)214-46-97">+7 (342) 214-46-97</a>
+        <div class="contacts-note">Приём звонков: с 8:00–22:00</div>
+      </div>
+    </div>
+    <div class="contacts-card">
+      <div class="contacts-title">Выходные</div>
+      <div class="contacts-body">
+        
+        
+
+
+        <div class="contacts-body">
+        сб-вс 12:00–19:00<br>
+        <div class="contacts-note">Режим работы в выходные</div>
+      </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  {% include 'partials/_project_select.html' %}
+
+ 
+
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <nav class="footer-menu">
+      <a href="#">Деятельность</a>
+      <a href="#">клининг</a>
+      <a href="#">Продукция</a>
+      <a href="#">Вопросы-ответы</a>
+      <a href="#">Контакты</a>
+    </nav>
+    <nav class="footer-menu">
+      <a href="malito:moydodyr1@perm.raid.ru">moydodyr1@perm.raid.ru</a>
+      <a href="tel:+7(342)214-46-97">(342) 214-46-97</a>
+    </nav>
+    <div class="footer-info-block">
+      
+    </div>
+  </div>
+  <div style="height: 30px;"></div>
+  <div style="display: flex; justify-content: center;">
+      <div class="footer-group" style="width: 1400px; display: flex;justify-content: space-between;padding-right: 120px; ">
+           <div><img  src="{% static 'imgfolder/мой додыр.png' %}" alt="" style="height: 62px; width: 318px; "></div>
+        <div style="display: flex; align-items: end;">
+                    
+                    <div style="display: flex;flex-direction: column;color: rgba(0, 0, 0, 0.6);text-decoration: none;">
+                      <a style="color: inherit;color: rgba(0, 0, 0, 0.7);text-decoration: none; border-bottom: 30px;" href="#">Информация</a>
+                    <div style="height: 36px;"></div>
+                      <a style="color: inherit;text-decoration: none;" href="#">Политика конфиденциальности</a>
+                      <a style="margin-top: 20px; margin-bottom: 20px;color: inherit; text-decoration: none;" href="#">Пользовательское соглашение</a>
+                      <a style="color: inherit;text-decoration: none;" href="#">Политика использования Cookies</a>
+                    </div>
+                    <div style="margin-left: 37px;">
+                    <a style="color:rgba(0, 0, 0, 0.7) ;text-decoration: none; " href="#">Сообщить об ошибке</a>
+                    <div style="height: 18px;"></div>
+                    <div style="display: flex;">
+                      
+                      
+                    <span style="color: rgba(0, 0, 0, 0.6); font-family: 'Muller-light';"> 2024 Мой Додыр. Все права сайта защищены</span>
+                    </div>
+                    </div>
+                    </div>
+      </div>
+    </div>
+
+</footer>
+      <div style="height: 40px"></div>
+  </div>
+  </div>
+
+</div>
+
+
+
+  
+
+
+
+
+
+  <script >
+
+
+
+    document.addEventListener('DOMContentLoaded', function() {
+  const slides = document.querySelector('.slides');
+  const dots = document.querySelectorAll('.dot');
+  let currentIndex = 0;
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      currentIndex = parseInt(dot.dataset.index);
+      updateSlide();
+    });
+  });
+
+  function updateSlide() {
+    slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+    dots.forEach(dot => dot.classList.remove('active'));
+    dots[currentIndex].classList.add('active');
+  }
+
+  updateSlide();
+
+  // АВТОПРОКРУТКА КАЖДЫЕ 5 СЕКУНД
+  setInterval(function() {
+    currentIndex = (currentIndex + 1) % dots.length;
+    updateSlide();
+  }, 5000);
+
+      const menuToggle = document.getElementById('menuToggle');
+      const sideMenu = document.getElementById('sideMenu');
+      const blurBg = document.getElementById('blur-bg');
+
+      
+      if (menuToggle && sideMenu && blurBg) {
+        menuToggle.addEventListener('click', () => {
+          sideMenu.classList.add('active');
+          blurBg.classList.add('active');
+        });
+        
+        blurBg.addEventListener('click', () => {
+          sideMenu.classList.remove('active');
+          blurBg.classList.remove('active');
+        });
+      }
+    });
+
+    
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

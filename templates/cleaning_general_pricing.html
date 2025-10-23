@@ -1,0 +1,239 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>Генеральная уборка и стоимость</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% include 'partials/_styles.html' %}
+  <!-- оформление приведено к стилям cleaning_offices -->
+  <style>
+    /* Базовая сетка страницы — как в cleaning_offices */
+    .page-wrap{ display:flex; flex-direction:column; align-items:center; }
+    .page-container{ width:1400px; max-width:1400px; }
+    .breadcrumbs { margin:22px 0 8px; color:rgba(0,0,0,.6); font-family:'Muller-Regular'; font-size:14px; }
+    .page-h1 { font-family:'SGB'; font-size:46px; line-height:1.1; margin:10px 0 18px; color:#000; }
+
+    /* ====== МОЗАИКА УСЛУГ (оформление как в clients-*) ====== */
+    .services-mosaic{ width:1400px; margin:0 auto; }
+    .services-mosaic__stage{ position:relative; width:1400px; height:719px; display:block; }
+
+    /* A: Генеральная уборка — 782×415 */
+    .srv-general{
+      position:absolute; left:0; top:0; width:782px; height:415px; box-sizing:border-box;
+      padding:24px 30px 32px; border-radius:16px;
+      background: radial-gradient(50% 50% at 50% 50%, #2D008E 0%, #4700BA 100%);
+      color:#fff;
+    }
+    .srv-general__tag{ font:400 16px/1 'mull-reg'; letter-spacing:.08em; text-transform:uppercase; opacity:50%; margin-bottom:14px; }
+    .srv-general__title{ font:500 22px 'Muller-medium'; line-height:100%; margin:0; }
+    .srv-general__i{
+      position:absolute; left:16px; bottom:12px; width:22px; height:22px; border-radius:50%;
+      border:1px solid rgba(255,255,255,.6); display:grid; place-items:center; font:400 18px Montserrat,Arial; opacity:.9;
+    }
+
+    /* B: Стоимость — 596×719 */
+    .srv-pricing{
+      position:absolute; left:804px; top:0; width:596px; height:719px; box-sizing:border-box;
+      padding:24px 30px 36px; border-radius:16px;
+      background: radial-gradient(50% 50% at 50% 50%, #2D008E 0%, #4700BA 100%);
+      color:#fff;
+    }
+    .srv-pricing__tag{ font:400 16px/1 'mull-reg'; letter-spacing:.08em; text-transform:uppercase; opacity:50%; margin-bottom:14px; }
+    .srv-pricing__title{ font:500 22px 'Muller-medium'; line-height:100%; margin:0; }
+    .srv-pricing__note{ position:absolute; left:30px; bottom:44px; margin:0; font:400 18px/1 'mull-reg'; opacity:.95; }
+    .srv-pricing__i{
+      position:absolute; left:16px; bottom:12px; width:22px; height:22px; border-radius:50%;
+      border:1px solid rgba(255,255,255,.6); display:grid; place-items:center; font:600 12px/1 Montserrat,Arial; opacity:.9;
+    }
+    .srv-pricing__arrow{ position:absolute; left:44px; bottom:10px; font:600 16px/1 Montserrat,Arial; opacity:.9; }
+
+    /* C: Послестроительная — 395×289 */
+    .srv-postbuild{
+      position:absolute; left:0; top:431px; width:395px; height:289px; box-sizing:border-box;
+      padding:18px 30px 20px; border-radius:16px;
+      background: radial-gradient(50% 50% at 50% 50%, #2D008E 0%, #4700BA 100%);
+      color:#fff;
+    }
+    .srv-postbuild__tag{ font:400 16px/1 'mull-reg'; letter-spacing:.08em; text-transform:uppercase; opacity:50%; margin-bottom:10px; }
+    .srv-postbuild__title{ font:500 22px 'Muller-medium'; line-height:100%; margin:0; }
+    .srv-postbuild__i{
+      position:absolute; left:16px; bottom:12px; width:22px; height:22px; border-radius:50%;
+      border:1px solid rgba(255,255,255,.6); display:grid; place-items:center; font:600 12px/1 Montserrat,Arial; opacity:.9;
+    }
+
+    /* D: Мойка окон — 375×289 */
+    .srv-windows{
+      position:absolute; left:407px; top:431px; width:375px; height:289px; box-sizing:border-box;
+      padding:18px 30px 36px; border-radius:16px;
+      background: radial-gradient(50% 50% at 50% 50%, #2D008E 0%, #4700BA 100%);
+      color:#fff;
+    }
+    .srv-windows__tag{ font:400 16px/1 'mull-reg'; letter-spacing:.08em; text-transform:uppercase; opacity:50%; margin-bottom:10px; }
+    .srv-windows__title{ font:500 22px 'Muller-medium'; line-height:100%; margin:0; }
+    .srv-windows__i{
+      position:absolute; left:16px; bottom:10px; width:22px; height:22px; border-radius:50%;
+      border:1px solid rgba(255,255,255,.6); display:grid; place-items:center; font:600 12px/1 Montserrat,Arial; opacity:.9;
+    }
+
+    /* ====== ПРО-БЛОК (карточка) — фон как в offices */
+    .pro-offer{ width:1400px; margin:24px auto 24px; }
+    .pro-offer__card{
+      width:1400px; height:349px; border-radius:22px; box-sizing:border-box;
+      background: radial-gradient(50% 50% at 50% 50%, #2D008E 0%, #4700BA 100%);
+      color:#fff; display:flex; align-items:center; justify-content:center; padding:0 114px;
+    }
+    .pro-offer__text{
+      margin:0; max-width:920px; text-align:center;
+      font-family:'Muller-Regular', Montserrat, Arial, sans-serif;
+      font-weight:400; font-size:24px; line-height:1; letter-spacing:0; opacity:.96;
+    }
+
+    /* ====== Блок «Гарантии и сотрудники» — типографика в стиле offices */
+    .assure-staff{ width:var(--max); margin:var(--mt) auto var(--mb); }
+    .assure-staff__inner{ max-width:var(--max); }
+    .assure-staff__row{ display:grid; grid-template-columns: var(--left) 1fr; column-gap: var(--gap); padding: var(--pad) 0; }
+    .assure-staff__label{
+      align-self:start; justify-self:end; color:#000;
+      font-family:'Muller-Regular'; font-size:22px;font-weight: 500; line-height:1; text-align:right; width: 300px;
+    }
+    .assure-staff__content{ display:block; }
+    .assure-staff__item{ margin:0 0 var(--row-gap) 0; }
+    .assure-staff__item:last-child{ margin-bottom:0; }
+    .assure-staff__title{
+      font-family:'Muller-medium'; font-weight:500; font-size:18px; line-height:1.35; color:#000; margin:0 0 6px 0;
+    }
+    .assure-staff__text{
+      font-family:'Muller-Regular'; font-weight:400; font-size:16px; line-height:1.45; color:#000; opacity:.9; margin:0; max-width:780px;
+    }
+    .assure-staff__item--motto .assure-staff__title{ margin-bottom:4px; }
+  </style>
+</head>
+<body>
+  <div class="container" style="min-width: 1400px;">
+    {% include 'partials/_header.html' %}
+
+    <main class="page-wrap">
+      <div class="page-container">
+        <nav class="breadcrumbs">
+          <a href="{% url 'home' %}">Главная</a> &nbsp;>&nbsp; Клининг &nbsp;>&nbsp; Генеральная уборка и стоимость
+        </nav>
+        <h1 class="page-h1">Генеральная уборка<br>и расчёт стоимости</h1>
+
+        <section class="services-mosaic">
+          <div class="services-mosaic__stage">
+            <section class="srv-general">
+              <div class="srv-general__tag">#ГЕНЕРАЛЬНАЯ УБОРКА</div>
+              <h3 class="srv-general__title">Генеральная уборка</h3>
+              <div class="srv-general__i">i</div>
+            </section>
+
+            <section class="srv-pricing">
+              <div class="srv-pricing__tag">#СТОИМОСТЬ</div>
+              <h3 class="srv-pricing__title">
+                Актуальная стоимость клининга<br>для квартир, коттеджей<br>и частных домов
+              </h3>
+              <p class="srv-pricing__note">от 150 рублей/кв.м.</p>
+              <div class="srv-pricing__i">i</div>
+              <div class="srv-pricing__arrow">↗</div>
+            </section>
+
+            <section class="srv-postbuild">
+              <div class="srv-postbuild__tag">#ПОСЛЕСТРОИТЕЛЬНАЯ</div>
+              <h3 class="srv-postbuild__title">Послестроительная уборка</h3>
+              <div class="srv-postbuild__i">i</div>
+            </section>
+
+            <section class="srv-windows">
+              <div class="srv-windows__tag">#МОЙКА</div>
+              <h3 class="srv-windows__title">Мойка окон, лоджий</h3>
+              <div class="srv-windows__i">i</div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ====== Блок «Гарантии и сотрудники» (оформление в стиле offices) ====== -->
+    <section class="assure-staff"
+            style="--max:1400px; --left:220px; --gap:48px; --row-gap:18px; --pad:8px; --mt:24px; --mb:32px;">
+      <div class="assure-staff__inner">
+
+        <!-- Ряд 1: Мы гарантируем -->
+        <div class="assure-staff__row assure-staff__row--guarantee">
+          <div class="assure-staff__label">Мы гарантируем</div>
+
+          <div class="assure-staff__content">
+            <div class="assure-staff__item">
+              <div class="assure-staff__title">Честность и прозрачность</div>
+              <div class="assure-staff__text">
+                Мы работаем открыто, предоставляя полную информацию о каждом этапе работ и используемых средствах
+              </div>
+            </div>
+
+            <div class="assure-staff__item">
+              <div class="assure-staff__title">Постоянный контроль качества</div>
+              <div class="assure-staff__text">
+                Мы регулярно проверяем выполнение работ для обеспечения стабильно высокого уровня сервиса
+              </div>
+            </div>
+
+            <div class="assure-staff__item">
+              <div class="assure-staff__title">Строгая исполнительность</div>
+              <div class="assure-staff__text">
+                Мы чётко соблюдаем все договорённости, включая сроки выполнения<br> и детали задания. Если возникают
+                непредвиденные обстоятельства,<br> мы оперативно информируем вас и предлагаем решения для минимизации<br>
+                возможных неудобств
+              </div>
+            </div>
+
+            <div class="assure-staff__item assure-staff__item--motto">
+              <div class="assure-staff__title">Наш девиз: «Качество без компромиссов».<br>
+              
+                Мы работаем так, чтобы каждый клиент оставался полностью<br> доволен результатом!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ряд 2: Сотрудники — главный актив -->
+        <div class="assure-staff__row assure-staff__row--people">
+          <div class="assure-staff__label">
+            Наши сотрудники –<br>самый ценный актив:
+          </div>
+
+          <div class="assure-staff__content">
+            <div class="assure-staff__item">
+              <div class="assure-staff__title">
+                Наши сотрудники — это наш главный актив, сердце нашей компании и воплощение нашей миссии
+              </div>
+              <div class="assure-staff__text">
+                Благодаря их профессионализму, внимательности и ответственности<br> мы выполняем свою работу аккуратно
+                и добросовестно, создавая чистоту<br> и порядок, делая ваше пространство уютным, а жизнь — комфортной<br> и безопасной
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====== ПРО-БЛОК (1400×349) ====== -->
+    <section class="pro-offer" aria-label="Партнёрское предложение">
+      <div class="pro-offer__card">
+        <p class="pro-offer__text">
+          Мы предлагаем индивидуальным специалистам по клинингу выгодные скидки и эксклюзивные условия
+          на покупку товаров из нашего ассортимента. Эти привилегии помогут вам оптимизировать затраты
+          и обеспечить профессиональный уровень обслуживания своим клиентам.
+        </p>
+      </div>
+    </section>
+
+    {% include 'partials/_about_values.html' %}
+    {% include 'partials/_project_select.html' %}
+    {% include 'partials/_footer.html' %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,124 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты</title>
+  {% include 'partials/_styles.html' %}
+  <style>
+    :root{
+      --container: 1400px;
+      --gap: 30px;
+      --radius: 16px;
+      --border: 1px solid #eee;
+      --shadow: 0 2px 12px rgba(0,0,0,.06);
+      --muted: #7b6a68;
+    }
+    .page-wrap{ display:flex; flex-direction:column; align-items:center; }
+    .page-container{ width:var(--container); max-width:var(--container); }
+
+    .breadcrumbs{ color:var(--muted); font-size:13px; margin:22px 0 8px; }
+    .page-h1{ font-family:'SGB'; font-size:46px; line-height:1.1; margin:10px 0 12px; color:#000; }
+
+    /* строка с телефоном, адресом и пометкой */
+    .contacts-head{ display:flex; flex-wrap:wrap; gap:14px; color:#333; opacity:.85; margin-bottom:12px; }
+    .contacts-head__item{ font-size:14px; }
+    .sep{ border:0; border-top:1px solid #e8e8e8; margin:14px 0 18px; }
+
+    /* сетка карточек 2×2, общая ширина 1400 с gap 30 */
+    .contacts-grid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--gap);
+      width: var(--container);
+      margin-bottom: 42px;
+    }
+
+    .c-card{
+      background:#fff; border:var(--border); border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      min-height: 220px;
+      padding: 22px 22px 20px;
+      display:flex; flex-direction:column; gap:10px;
+      font-family: 'Muller-Regular', Arial, sans-serif; color:#111;
+    }
+    
+    .c-title{
+      font-family: 'Muller-Medium', Arial, sans-serif;
+      font-size: 18px; margin:0 0 8px 0;
+    }
+    .c-sub{ color:#666; font-size:13px; margin:0 0 6px 0; }
+    .c-list{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px; }
+    .c-list a{ color:#111; text-decoration:none; }
+    .c-list a:hover{ text-decoration:underline; }
+    .c-text{ margin:0; line-height:1.55; color:#222; }
+    .c-footer{ margin-top:auto; font-size:13px; color:#888; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    {% include 'partials/_header.html' %}
+
+    <main class="page-wrap">
+      <div class="page-container">
+        <nav class="breadcrumbs">
+          <a href="{% url 'home' %}">Главная</a> &nbsp;/&nbsp; Контакты
+        </nav>
+
+        <h1 class="page-h1">Контакты</h1>
+
+        <div class="contacts-head">
+          <div class="contacts-head__item">{{ phone_main }}</div>
+          <div class="contacts-head__item">•</div>
+          <div class="contacts-head__item">{{ address }}</div>
+          <div class="contacts-head__item">•</div>
+          <div class="contacts-head__item">{{ schedule_note }}</div>
+        </div>
+
+        <hr class="sep">
+
+        <section class="contacts-grid">
+          <!-- Карточка 1 -->
+          <article class="c-card">
+            <h3 class="c-title">Контактная информация</h3>
+            <p class="c-sub">Номера</p>
+            <ul class="c-list">
+              <li><a href="tel:{{ phone_main|cut:' ' }}">{{ phone_main }}</a></li>
+              <li><a href="tel:{{ phone_alt|cut:' ' }}">{{ phone_alt }}</a></li>
+            </ul>
+            <div class="c-footer">{{ email }}</div>
+          </article>
+
+          <!-- Карточка 2 (выделение с синей обводкой) -->
+          <article class="c-card c-card--highlight">
+            <h3 class="c-title">Возврат</h3>
+            <ul class="c-list">
+              <li><a href="tel:{{ phone_alt|cut:' ' }}">{{ phone_alt }}</a></li>
+              <li><a href="https://t.me/{{ tg_handle }}" target="_blank">@{{ tg_handle }}</a></li>
+            </ul>
+          </article>
+
+          <!-- Карточка 3 -->
+          <article class="c-card">
+            <h3 class="c-title">Режим работы</h3>
+            <ul class="c-list">
+              {% for row in work_hours %}
+                <li>{{ row }}</li>
+              {% endfor %}
+            </ul>
+          </article>
+
+          <!-- Карточка 4 -->
+          <article class="c-card">
+            <h3 class="c-title">Оплата и доставка</h3>
+            <p class="c-text">{{ delivery_text }}</p>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    {% include 'partials/_footer.html' %}
+  </div>
+</body>
+</html>

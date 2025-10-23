@@ -1,0 +1,39 @@
+{% load static %}
+<footer class="site-footer" >
+  <div class="footer-top">
+    <nav class="footer-menu">
+      <a href="{% url 'products_by_category' 'bytovaya-himiya' %}">Деятельность</a>
+      <a href="{% url 'products_by_category' 'professionalnaya-himiya' %}">клининг</a>
+      <a href="{% url 'products_by_category' 'hoz-inventar' %}">Продукция</a>
+      <a href="#">Вопросы-ответы</a>
+      <a href="#">Контакты</a>
+    </nav>
+    <nav class="footer-menu">
+      <a href="malito:moydodyr1@perm.raid.ru">moydodyr1@perm.raid.ru</a>
+      <a href="tel:+7(342)214-46-97">(342) 214-46-97</a>
+    </nav>
+    <div class="footer-info-block"></div>
+  </div>
+  <div style="height:30px;"></div>
+  <div style="display:flex;justify-content:center;">
+    <div class="footer-group" style="width:1400px;display:flex;justify-content:space-between;padding-right:120px;">
+      <div><img src="{% static 'imgfolder/мой додыр.png' %}" alt="" style="height:62px;width:318px;"></div>
+      <div style="display:flex;align-items:end;">
+        <div style="display:flex;flex-direction:column;color:rgba(0,0,0,.6);text-decoration:none;">
+          <a style="color:inherit;color:rgba(0,0,0,.7);text-decoration:none;" href="#">Информация</a>
+          <div style="height:36px;"></div>
+          <a style="color:inherit;text-decoration:none;" href="#">Политика конфиденциальности</a>
+          <a style="margin:20px 0;color:inherit;text-decoration:none;" href="#">Пользовательское соглашение</a>
+          <a style="color:inherit;text-decoration:none;" href="#">Политика использования Cookies</a>
+        </div>
+        <div style="margin-left:37px;">
+          <a style="color:rgba(0,0,0,.7);text-decoration:none;" href="#">Сообщить об ошибке</a>
+          <div style="height:18px;"></div>
+          <div style="display:flex;">
+            <span style="color:rgba(0,0,0,.6);font-family:'Muller-light';"> 2024 Мой Додыр. Все права сайта защищены</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

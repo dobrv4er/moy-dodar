@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Продукция</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% include 'partials/_styles.html' %}
+  <style>
+    /* Секция страницы, выдержанная под твою базовую сетку 1400px */
+    .page-wrap{ display:flex; flex-direction:column; align-items:center; }
+    .page-container{ width:1400px; max-width:1400px; }
+
+    /* Грид карточек: 3 в ряд */
+    .product-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      width: 1400px;
+      margin: 18px auto 42px;
+    }
+    .product-card{
+      background:#fff;
+      border-radius:16px;
+      box-shadow:0 1px 6px rgba(51,51,51,.08);
+      padding:18px 18px 16px;
+      min-height: 400px;
+      max-width: 410px;
+      display:flex; flex-direction:column; justify-content:space-between;
+      font-family: 'Muller-Regular', Arial, sans-serif;
+    }
+    .product-card__head{
+      display:flex; justify-content:space-between; align-items:flex-start; gap:12px;
+    }
+    .product-card__title{
+      font-family:'Muller-Medium', Arial, sans-serif;
+      font-size:20px; line-height:1.25; color:#000; margin:0;
+    }
+    .product-card__cat{
+      font-size:12px; color:rgba(0,0,0,.55); white-space:nowrap;
+    }
+    .product-card__attrs{
+      margin-top:10px; font-size:14px; line-height:1.35; color:#333; opacity:.85;
+    }
+    .product-card__foot{
+      margin-top:12px; display:flex; justify-content:space-between; align-items:center;
+    }
+    .product-card__price{
+      font-family:'Muller-Medium'; font-size:18px; color:#000;
+    }
+    .product-card__btn{
+      font-family:'Muller-Regular';
+      font-size:14px;
+      padding:8px 12px;
+      background:#2d008e; color:#fff; border:none; border-radius:8px;
+      text-decoration:none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    {% include 'partials/_header.html' %}
+
+    <main class="page-wrap">
+      <div class="page-container">
+        <nav class="breadcrumbs" style="margin:22px 0 8px;"><a href="{% url 'home' %}">Главная</a> &nbsp;&gt;&nbsp; Продукция</nav>
+        <h1 class="page-h1" style="font-family:'SGB'; font-size:46px; line-height:1.1; margin:10px 0 18px; color:#000;">Продукция</h1>
+
+        <section class="product-grid">
+          {% for p in products %}
+            <article class="product-card">
+              <div class="product-card__head">
+                <h3 class="product-card__title">{{ p.name }}</h3>
+                <span class="product-card__cat">{{ p.category.name }}</span>
+              </div>
+
+              {# краткие характеристики; если нет метода — просто пропусти #}
+              {% if p.attrs_summary %}
+                <div class="product-card__attrs">{{ p.attrs_summary }}</div>
+              {% endif %}
+
+              <div class="product-card__foot">
+                <div class="product-card__price">
+                  {% if p.price %}{{ p.price|floatformat:0 }} ₽{% else %}Цена по запросу{% endif %}
+                </div>
+                <a href="#" class="product-card__btn">Подробнее</a>
+              </div>
+            </article>
+          {% empty %}
+            <p>Товары пока не добавлены.</p>
+          {% endfor %}
+        </section>
+      </div>
+    </main>
+    {% include 'partials/category_footer.html' %}
+    {% include 'partials/_footer.html' %}
+  </div>
+</body>
+</html>

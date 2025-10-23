@@ -1,0 +1,263 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>Уборка офисов, помещений и медицинских учреждений</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% include 'partials/_styles.html' %}
+  <!-- используем те же @font-face и базовые стили, что и на index -->
+  <style>
+    
+    /* ====== доп.стили для новой страницы ====== */
+    .page-wrap{ display:flex; flex-direction:column; align-items:center; }
+    .page-container{ width:1400px; max-width:1400px; }
+    .breadcrumbs { margin:22px 0 8px; color:rgba(0,0,0,.6); font-family:'Muller-Regular'; font-size:14px; }
+    .page-h1 { font-family:'SGB'; font-size:46px; line-height:1.1; margin:10px 0 18px; color:#000; }
+    .sort-inline { display:flex; justify-content:flex-end; margin:12px 0 24px; font-family:'Muller-Regular'; color:rgba(0,0,0,.6); }
+
+    /* ====== МОЗАИКА КЛИЕНТОВ (без повторов) ====== */
+    .clients-mosaic{ width:1400px; margin:0 auto; }
+    .clients-mosaic__grid{ position:relative; width:1400px; height:1276px; display:block; }
+
+    /* A: Коммерческие организации — 782×415 */
+    .clients-commercial{
+      position:absolute; left:0; top:0; width:782px; height:415px; box-sizing:border-box;
+      padding:24px 30px 32px; border-radius:16px;
+       color:#fff;background: radial-gradient(50% 50% at 50% 50%, #2D008E 0%, #4700BA 100%);
+
+    }
+    .clients-commercial__tag{ font:400 16px/1 'mull-reg'; letter-spacing:.08em; text-transform:uppercase; opacity:50%; margin-bottom:14px;color: (255, 255, 255, 0.5) }
+    .clients-commercial__title{ font:500 22px 'Muller-medium';line-height: 100%; margin:0; }
+    .clients-commercial__i{
+      position:absolute; left:16px; bottom:12px; width:22px; height:22px; border-radius:50%;
+      border:1px solid rgba(255,255,255,.6); display:grid; place-items:center; font:400 18px Montserrat,Arial; opacity:.9;
+    }
+
+    /* B: Муниципальные и гос. учреждения — 596×719 */
+    .clients-municipal{
+      position:absolute; left:804px; top:0; width:596px; height:719px; box-sizing:border-box;
+      padding:24px 30px 36px; border-radius:16px;
+      background: radial-gradient(50% 50% at 50% 50%, #2D008E 0%, #4700BA 100%);
+ color:#fff;
+    }
+    .clients-municipal__tag{ font:400 16px/1 'mull-reg'; letter-spacing:.08em; text-transform:uppercase; opacity:50%;  margin-bottom:14px; }
+    .clients-municipal__title{ font:500 22px 'Muller-medium';line-height: 100%; margin:0; }
+    .clients-municipal__text{ font:400 18px/1 'mull-reg';  margin-top: 30px;; max-width:520px;  }
+    .clients-municipal__i{
+      position:absolute; left:16px; bottom:12px; width:22px; height:22px; border-radius:50%;
+      border:1px solid rgba(255,255,255,.6); display:grid; place-items:center; font:600 12px/1 Montserrat,Arial; opacity:.9;
+    }
+    .clients-municipal__arrow{ position:absolute; left:44px; bottom:10px; font:600 16px/1 Montserrat,Arial; opacity:.9; }
+
+    /* C: Заключение договора — 395×289 */
+    .contract-regular{
+      position:absolute; left:0; top:431px; width:395px; height:289px; box-sizing:border-box;
+      padding:18px 30px 20px; border-radius:16px;
+      background: radial-gradient(50% 50% at 50% 50%, #2D008E 0%, #4700BA 100%);
+ color:#fff;
+    }
+    .contract-regular__tag{ font:400 16px/1 'mull-reg'; letter-spacing:.08em; text-transform:uppercase; opacity:50%; margin-bottom:10px; }
+    .contract-regular__text{ font:400 18px/1 'mull-reg';margin-top: 30px;   }
+
+    /* D: Подбор и обучение — 375×289 */
+    .training-support{
+      position:absolute; left:407px; top:431px; width:375px; height:289px; box-sizing:border-box;
+      padding:18px 30px 36px; border-radius:16px;
+      background: radial-gradient(50% 50% at 50% 50%, #2D008E 0%, #4700BA 100%);
+ color:#fff;
+    }
+    .training-support__tag{ font:400 16px/1 'mull-reg'; letter-spacing:.08em; text-transform:uppercase; opacity:50%; margin-bottom:10px; }
+    .training-support__text{ font:400 18px/1 'mull-reg'; margin-top: 30px;  }
+    .training-support__i{
+      position:absolute; left:16px; bottom:10px; width:22px; height:22px; border-radius:50%;
+      border:1px solid rgba(255,255,255,.6); display:grid; place-items:center; font:600 12px/1 Montserrat,Arial; opacity:.9;
+    }
+
+    /* E: Медицинский клининг — 1400×238 */
+    .medical-cleaning{
+      position:absolute; left:0; top:733px; width:1400px; height:238px; box-sizing:border-box;
+      padding:24px 30px 26px; border-radius:16px;
+      background: radial-gradient(50% 50% at 50% 50%, #2D008E 0%, #4700BA 100%);
+ color:#fff;
+    }
+    .medical-cleaning__tag{ font:400 16px/1 'mull-reg'; letter-spacing:.08em; text-transform:uppercase; opacity:50%; margin-bottom:14px; }
+    .medical-cleaning__title{ font:500 22px 'Muller-medium';line-height: 100%; margin:0 0 8 0; }
+    .medical-cleaning__text{ font:400 18px/1 'mull-reg';  margin-top: 30px; max-width:1100px;  }
+
+    /* F: Специализированная подготовка — 682×289 */
+    .special-prep{
+      position:absolute; left:0; top:987px; width:682px; height:289px; box-sizing:border-box;
+      padding:20px 30px 22px; border-radius:16px;
+      background: radial-gradient(50% 50% at 50% 50%, #2D008E 0%, #4700BA 100%);
+ color:#fff;
+    }
+    .special-prep__tag{ font:400 16px/1 'mull-reg'; letter-spacing:.08em; text-transform:uppercase; opacity:50%; margin-bottom:10px; }
+    .special-prep__text{ font:400 18px/1 'mull-reg';  margin-top: 30px; }
+
+    /* G: Уникальный опыт — 690×289 */
+    .unique-experience{
+      position:absolute; left:710px; top:987px; width:690px; height:289px; box-sizing:border-box;
+      padding:20px 30px 22px; border-radius:16px;
+      background: radial-gradient(50% 50% at 50% 50%, #2D008E 0%, #4700BA 100%);
+ color:#fff;
+    }
+    .unique-experience__tag{ font:400 16px/1 'mull-reg'; letter-spacing:.08em; text-transform:uppercase; opacity:50%; margin-bottom:10px; }
+    .unique-experience__text{ font:400 18px/1 'mull-reg';  margin-top: 30px; }
+
+
+    
+  </style>
+</head>
+<body>
+  <div class="container" style="min-width: 1400px;">
+    {% include 'partials/_header.html' %}
+
+    <main class="page-wrap">
+      <div class="page-container">
+
+        <nav class="breadcrumbs">
+          <a href="{% url 'home' %}">Главная</a> &nbsp;>&nbsp; Клининг &nbsp;>&nbsp; Уборка офисов, помещений и медицинских учреждений
+        </nav>
+
+        <h1 class="page-h1">Уборка офисов, помещений<br>и медицинских учреждений</h1>
+
+        <div class="sort-inline">по умолчанию</div>
+
+        <!-- ====== CLIENTS MOSAIC ====== -->
+        <section class="clients-mosaic">
+          <div class="clients-mosaic__grid">
+
+            <!-- A: Коммерческие организации -->
+            <section class="clients-commercial">
+              <div class="clients-commercial__tag">#КЛИЕНТЫ</div>
+              <h3 class="clients-commercial__title">Коммерческие организации</h3>
+              
+            </section>
+
+            <!-- B: Муниципальные и гос. учреждения -->
+            <section class="clients-municipal">
+              <div class="clients-municipal__tag">#КЛИЕНТЫ</div>
+              <h3 class="clients-municipal__title">
+                Муниципальные<br>и государственные учреждения
+              </h3>
+              <p class="clients-municipal__text">
+                Мы являемся добросовестными поставщиками <br>
+                с 2011 года на сайте госзакупок и портале<br>
+                поставщиков. Всегда готовы предоставить <br>консультацию и оказать поддержку в решении<br>
+                срочных и неотложных задач, связанных <br>
+                с профессиональной уборкой
+              </p>
+              
+            </section>
+
+            <!-- C: Заключение договора -->
+            <section class="contract-regular">
+              <div class="contract-regular__tag">#ЗАКЛЮЧЕНИЕ ДОГОВОРА<br>НА РЕГУЛЯРНУЮ УБОРКУ</div>
+              <p class="contract-regular__text">
+                Мы берем на себя<br>
+                 соблюдение чистоты<br>
+                  вашего помещения,<br> обеспечивая<br>
+                   регулярность,<br> непрерывность и<br> профессиональное<br> качество уборки
+              </p>
+            </section>
+
+            <!-- D: Подбор и обучение -->
+            <section class="training-support">
+              <div class="training-support__tag">#ПОДБОР И ОБУЧЕНИЕ,<br>И ПОДДЕРЖКА</div>
+              <p class="training-support__text">
+                Мы подберем инвентарь<br> 
+                и профессиональную<br>
+                химию из нашего<br>
+                ассортимента, обучим<br>
+                вашего сотрудника,<br> 
+                составим подробную<br> 
+                технологическую карту<br> 
+                уборки и предоставляем<br> 
+                постоянные консультации
+              </p>
+              
+            </section>
+
+            <!-- E: Медицинский клининг (широкая) -->
+            <section class="medical-cleaning">
+              <div class="medical-cleaning__tag">#КЛИЕНТЫ</div>
+              <h3 class="medical-cleaning__title">Медицинский сертифицированный клининг</h3>
+              <p class="medical-cleaning__text">
+                С 2012 года клининговая компания "МойДодыр" предоставляет услуги медицинского клининга, строго <br>
+                соответствующие санитарным и эпидемиологическим требованиям. Все работы выполняются в полном соответствии<br> 
+                с ГОСТ Р 58393—2019, что гарантирует высокие стандарты безопасности и эффективности.
+
+              </p>
+            </section>
+
+            <!-- F: Специализированная подготовка -->
+            <section class="special-prep">
+              <div class="special-prep__tag">#СПЕЦИАЛИЗИРОВАННАЯ ПОДГОТОВКА</div>
+              <p class="special-prep__text">
+                Наши сотрудники проходят обучение и получают <br>
+                сертификаты, которые подтверждают их квалификацию<br> 
+                для работы в любых лечебно-медицинских учреждениях
+              </p>
+            </section>
+
+            <!-- G: Уникальный опыт -->
+            <section class="unique-experience">
+              <div class="unique-experience__tag">#УНИКАЛЬНЫЙ ОПЫТ</div>
+              <p class="unique-experience__text">
+                Долговременное сотрудничество и работа с ведущими <br>
+                медицинскими учреждениями города позволяют нам <br>
+                считать себя экспертами в области медицинского клининга
+              </p>
+            </section>
+
+          </div>
+        </section>
+
+        <div class="guarantee"
+             style="
+               --g-max:1400px;   /* ширина контейнера */
+               --g-left:220px;   /* ширина левой колонки с заголовком */
+               --g-gap:48px;     /* расстояние между колонками */
+               --g-row-gap:18px; /* вертикальные расстояния между пунктами справа */
+               --g-pad:130px;     /* вертикальные отступы секции */
+              
+               --g-mb:32px;      /* наружный нижний отступ секции */
+               margin-left:250px ;
+             ">
+          <div class="guarantee__inner">
+            <div class="guarantee__label">Мы гарантируем</div>
+
+            <div class="guarantee__items">
+              <div class="guarantee__item">
+                <div class="guarantee__title">Индивидуальный подход к каждому клиенту</div>
+                <div class="guarantee__text">
+                  Мы разрабатываем персональные решения для ваших задач, будь<br> то разовая уборка или долгосрочное сотрудничество
+                </div>
+              </div>
+
+              <div class="guarantee__item">
+                <div class="guarantee__title">Экологичность используемых средств</div>
+                <div class="guarantee__text">
+                  Мы применяем только безопасные и экологически чистые моющие <br>средства, которые не вредят людям,
+                  животным и окружающей среде
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {% include 'partials/_about_values.html' %}
+
+        <!-- ====== «Обсудить проект» (инклюд) ====== -->
+        {% include 'partials/_project_select.html' %}
+
+      </div>
+    </main>
+
+    {% include 'partials/_footer.html' %}
+  </div>
+</body>
+</html>

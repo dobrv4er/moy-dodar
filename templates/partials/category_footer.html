@@ -1,0 +1,120 @@
+{% load static %}
+
+<!-- PROMO BLOCK (1400px) -->
+<section class="promo-1400">
+  <div class="promo-1400__card">
+    <p class="promo-1400__text">
+      Мы предлагаем индивидуальным специалистам по клинингу выгодные скидки и эксклюзивные условия на покупку товаров
+      из нашего ассортимента. Эти привилегии помогут вам оптимизировать затраты и обеспечить профессиональный
+      уровень обслуживания своим клиентам.
+    </p>
+  </div>
+</section>
+
+<style>
+  :root{
+    --container-1400: 1400px;
+    --promo-h: 349px;              /* высоту при необходимости можно менять */
+    --radius: 20px;
+  }
+
+  /* обёртка ровно 1400px по центру */
+  .promo-1400{
+    width: var(--container-1400);
+    max-width: var(--container-1400);
+    margin: 24px auto;
+  }
+
+  /* сама карточка */
+  .promo-1400__card{
+    min-height: var(--promo-h);
+    background: linear-gradient(180deg, #FFD66E 0%, #FFBF4A 100%);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(0,0,0,.08);
+    border: 1px solid rgba(0,0,0,.06);
+    padding: 36px 48px;
+    display: flex;
+    align-items: center;
+  }
+
+  .promo-1400__text{
+    max-width: 920px;              /* чтобы текст не «лип» к краям как в макете */
+    margin: 0;
+    font-family: 'Muller-Regular', Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.55;
+    color: #ffffff;
+  }
+</style>
+{% load static %}
+
+<section class="brands-1400">
+  <p class="brands-1400__title">
+    В нашем магазине представлены товары почти всех брендов — мировых лидеров
+  </p>
+
+  <div class="brands-1400__grid">
+    <!-- Примеры: подставь свои лого-файлы или сделай цикл -->
+    <div class="brands-card"><img src="{% static 'imgfolder/logo1.png' %}" alt="Waschkonig"></div>
+    <div class="brands-card"><img src="{% static 'imgfolder/logo2.png' %}" alt="Mitsuei"></div>
+    <div class="brands-card"><img src="{% static 'imgfolder/logo3.png' %}" alt="Persil"></div>
+    <div class="brands-card"><img src="{% static 'imgfolder/logo4.png' %}" alt="LION"></div>
+
+    <div class="brands-card"><img src="{% static 'imgfolder/logo5.png' %}" alt="Heitmann"></div>
+    <div class="brands-card"><img src="{% static 'imgfolder/logo6.png' %}" alt="Sodasan"></div>
+    <div class="brands-card"><img src="{% static 'imgfolder/logo7.png' %}" alt="P&G"></div>
+    <div class="brands-card"><img src="{% static 'imgfolder/logo8.png' %}" alt="Henkel"></div>
+  </div>
+</section>
+
+<style>
+  :root{
+    --brands-container: 1400px; /* общая ширина блока */
+    --brands-gap: 30px;         /* расстояние между карточками */
+    --card-h: 269px;            /* высота карточки по макету */
+    --radius: 16px;
+  }
+
+  /* обёртка строго 1400px, по центру */
+  .brands-1400{
+    width: var(--brands-container);
+    max-width: var(--brands-container);
+    margin: 24px auto 40px;
+    font-family: 'Muller-Regular', Arial, sans-serif;
+  }
+
+  .brands-1400__title{
+    margin: 0 0 14px 0;
+    font-size: 16px;
+    color: #111;
+  }
+
+  /* сетка 4 колонки, gap 30px — общая ширина ровно 1400px */
+  .brands-1400__grid{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--brands-gap);
+    width: var(--brands-container);
+  }
+
+  /* карточка логотипа */
+  .brands-card{
+    height: var(--card-h);
+    background: #fff;
+    border-radius: var(--radius);
+    border: 1px solid #eee;
+    box-shadow: 0 2px 10px rgba(0,0,0,.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* само изображение логотипа — аккуратно вписывается внутрь */
+  .brands-card img{
+    max-width: 78%;
+    max-height: 70%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+</style>
