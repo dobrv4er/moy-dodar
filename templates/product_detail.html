@@ -1,0 +1,228 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ p.name }}</title>
+  {% include 'partials/_styles.html' %}
+  <style>
+    /* ===== ВЕСЬ стиль страницы товара только внутри .pdp ===== */
+    .pdp{
+      --gap:24px;
+      --radius-xl:16px;
+      --radius-md:12px;
+      --text:#0F0F14;
+      --muted:rgba(0,0,0,.60);
+      --brand:#2d008e;
+      --brand2:#3c1aa7;
+      --yellow:#FAD656;
+      --card:#fff;
+      --shadow:0 1px 6px rgba(51,51,51,.08);
+      color:var(--text);
+      font-family:'Muller-Regular', Arial, sans-serif;
+    }
+
+    /* Сетка и контейнеры как в остальных шаблонах */
+    .page-wrap{ display:flex; flex-direction:column; align-items:center; background:#f0f0f2; }
+    .page-container{ width:1400px; max-width:100%; padding:0 16px; }
+
+    /* Заголовок */
+    .pdp__title{
+      margin: 18px 0 14px;
+      font-family:'mull-reg','Muller-Regular', Arial, sans-serif;
+      font-weight:700; font-size:44px; line-height:1.1; letter-spacing:-.02em;
+    }
+
+    /* Основная сетка */
+    .pdp__grid{
+      display:grid;
+      grid-template-columns: minmax(0,1fr) 380px;
+      gap: var(--gap);
+      align-items:start;
+      margin-bottom: 80px; /* чтобы футер не наезжал */
+    }
+
+    /* Левая колонка */
+    .pdp-card{
+      background:var(--card);
+      border-radius:var(--radius-xl);
+      box-shadow:var(--shadow);
+      width: 769px;
+      height: 854px;
+    }
+    .pdp-media{
+      padding:18px;
+      display:grid;
+      grid-template-columns: 520px 1fr;
+      gap: var(--gap);
+    }
+    .pdp-img{
+      background:#fff; border-radius:var(--radius-xl);
+      border:1px solid rgba(0,0,0,.06);
+      padding:18px; min-height:420px;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .pdp-img img{ max-width:100%; max-height:520px; object-fit:contain; }
+
+    .pdp-facts{ margin:0; padding:0; list-style:none; }
+    .pdp-facts li{
+      display:flex; gap:12px; align-items:flex-start;
+      padding:10px 0; line-height:1.45; color:var(--text);
+    }
+    .pdp-facts .i{
+      width:22px; height:22px; flex:0 0 22px; margin-top:2px;
+      border-radius:50%; border:1.4px solid rgba(0,0,0,.65);
+      display:inline-flex; align-items:center; justify-content:center; font-size:14px;
+    }
+
+    .pdp-desc{ padding:0 18px 18px; margin-top:6px; }
+    .pdp-desc p{ margin:0 0 12px; line-height:1.62; }
+
+    /* Правая колонка (без sticky) */
+    .pdp-aside{ display:flex; flex-direction:column; gap:14px; }
+
+    .pdp-buy{
+      border-radius:var(--radius-xl);
+      padding:16px; color:#fff;
+      background: linear-gradient(180deg, #5a31d6 0%, #2d008e 100%);
+      box-shadow:var(--shadow);
+      width: 370px;
+      height: 377px;
+      display: flex;
+      flex-direction: column;
+    }
+    .pdp-buy__label{ font-size:13px; opacity:.85; margin:2px 0 4px; }
+    .pdp-buy__price{
+      margin:0 0 12px; line-height:1.2;
+      font-family:'mull-reg','Muller-Regular'; font-size:24px;
+    }
+
+    .pdp-btn{
+      width:100%; border-radius:10px; padding:12px 14px;
+      font-family:'Muller-Regular'; border:2px solid transparent;
+      text-align:center; cursor:pointer;
+      display:inline-block; text-decoration:none;
+    }
+    .pdp-btn + .pdp-btn{ margin-top:10px; }
+    .pdp-btn--white{ background:#fff; color:#000; }
+    .pdp-btn--ghost{ background:transparent; color:#fff; border-color:#fff; }
+
+    .pdp-oneclick{
+      background:var(--yellow); color:#000;
+      border-radius:var(--radius-xl); box-shadow:var(--shadow); padding:14px 16px;
+    }
+    .pdp-consult{
+      background:#000; color:#fff;
+      border-radius:var(--radius-xl); box-shadow:var(--shadow); padding:16px;
+    }
+    .pdp-consult .pdp-btn{ background:transparent; color:#fff; border-color:#fff; }
+
+    /* Адаптив */
+    @media (max-width:1240px){
+      .pdp-media{ grid-template-columns: 420px 1fr; }
+      .pdp-img{ min-height:360px; }
+      .pdp-img img{ max-height:420px; }
+    }
+    @media (max-width:980px){
+      .pdp__title{ font-size:38px; }
+      .pdp__grid{ grid-template-columns:1fr; }
+      .pdp-media{ grid-template-columns: 1fr; }
+      .pdp-img{ min-height:320px; }
+    }
+    @media (max-width:620px){
+      .pdp__title{ font-size:32px; }
+    }
+    .breadcrumbs{ color:rgba(0,0,0,.8); font-family:'mull-reg'; font-size:16px; }
+.breadcrumbs a{ color:inherit; text-decoration:none; }
+.bc-current{ opacity:.6; }
+
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    {% include 'partials/_header.html' %}
+
+    <main class="pdp">
+      <div class="page-container">
+        {# ...внутри <main class="pdp"><div class="page-container"> #}
+
+<nav class="breadcrumbs" style="margin:22px 0 8px; text-decoration:none;">
+  <a href="{% url 'home' %}">Главная</a> &nbsp;&gt;&nbsp;
+  <a href="{% url 'products' %}">Продукция</a> &nbsp;&gt;&nbsp;
+  <a href="{% url 'products_by_category' p.category.slug %}">{{ p.category.name }}</a> &nbsp;&gt;&nbsp;
+  <span class="bc-current" style="opacity:.6;">{{ p.name }}</span>
+</nav>
+
+
+
+        <h1 class="pdp__title">{{ p.name }}</h1>
+
+        <div class="pdp__grid">
+          <!-- Левая колонка -->
+          <section class="pdp-card">
+            <div class="pdp-media">
+              
+                {% if p.image %}<img src="{{ p.image.url }}" alt="{{ p.name }}">{% endif %}
+                {% if p.short_facts %}
+                  <ul class="pdp-facts">
+                    {% for s in p.short_facts %}
+                      <li><span class="i">i</span><span>{{ s }}</span></li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+                
+              
+              
+            </div>
+
+            
+          </section>
+
+          <!-- Правая колонка -->
+          <aside class="pdp-aside">
+            <div class="pdp-buy">
+                <div>
+              <div class="pdp-buy__label">Цена:</div>
+              <p class="pdp-buy__price">
+                {% if p.old_price %}
+                  <span style="opacity:.7;text-decoration:line-through;margin-right:8px;">
+                    {{ p.old_price|floatformat:0 }} ₽
+                  </span>
+                {% endif %}
+                {% if p.price %}{{ p.price|floatformat:0 }} ₽{% else %}Цена по запросу{% endif %}
+              </p>
+              </div>
+              <div>
+              <form action="{% url 'cart_add' p.id %}" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="qty" value="1">
+                <button type="submit" class="pdp-btn pdp-btn--white">Добавить в корзину</button>
+              </form>
+              <button type="button" class="pdp-btn pdp-btn--white">Получить консультацию</button>
+              <button type="button" class="pdp-btn pdp-btn--ghost">Заказать звонок</button>
+            </div>
+            </div>
+            <div class="pdp-oneclick">
+              <div style="font-weight:600; margin-bottom:8px;">Купить в один клик</div>
+              <button type="button" class="pdp-btn pdp-btn--white">Оформить заказ</button>
+            </div>
+
+            <div class="pdp-consult">
+              <div style="margin-bottom:10px;">Получить бесплатную консультацию химика-технолога</div>
+              <button type="button" class="pdp-btn">Оставить заявку</button>
+            </div>
+          </aside>
+        </div>
+        {% if p.description %}
+            <div class="pdp-desc">
+              <p>{{ p.description|linebreaks }}</p>
+            </div>
+            {% endif %}
+
+      </div>
+    </main>
+
+    {% include 'partials/_footer.html' %}
+  </div>
+</body>
+</html>

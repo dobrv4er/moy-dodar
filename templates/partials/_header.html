@@ -5,7 +5,8 @@
   </div>
   <div class="search">
     <input id="search" type="search" list="search-suggestions" placeholder="Поиск по сайту" autocomplete="off"/>
-    <datalist id="search-suggestions">
+    <div id="live-results" class="live-results" hidden></div>
+    
       <option value="Кирпич"><option value="фасад"><option value="камень">
     </datalist>
   </div>
@@ -17,7 +18,80 @@
   </div>
   <div style="display:flex;flex-direction:row;gap:8px;">
     <button class="buttons"><img src="{% static 'imgfolder/header1.svg' %}" alt=""></button>
-    <button class="buttons"><img src="{% static 'imgfolder/header2.svg' %}" alt=""></button>
+    <!-- Корзина -->
+  <a href="{% url 'cart_detail' %}" class="buttons" style="position:relative;display:inline-block;">
+    <img src="{% static 'imgfolder/header2.svg' %}" alt="Корзина">
+    {% with request.session.cart as cart %}
+      {% if cart %}
+        {% with cart|length as cnt %}
+          <span style="position:absolute;top:-6px;right:-6px;
+                       background:#2d008e;color:#fff;border-radius:10px;
+                       font:12px/1 'Muller-Regular';padding:3px 6px;">
+            {{ cnt }}
+          </span>
+        {% endwith %}
+      {% endif %}
+    {% endwith %}
+  </a>
+    
+    
     <button class="buttons"><img src="{% static 'imgfolder/header3.svg' %}" alt=""></button>
   </div>
 </header>
+<style>
+.live-results{
+  position:absolute; left:12px; right:12px; top:76px; z-index:1000;
+  background:#fff; border:1px solid #e6e6f0; border-radius:14px;
+  box-shadow:0 6px 24px rgba(0,0,0,.08); max-height:360px; overflow:auto;
+  font-family:'Muller-Regular';
+}
+.live-results-list{ list-style:none; margin:0; padding:6px; }
+.live-result a{ display:flex; justify-content:space-between; gap:12px;
+  padding:10px 12px; text-decoration:none; color:#000; border-radius:10px; }
+.live-result a:hover{ background:#f6f6fb; }
+.lr-title{ font-size:15px; }
+.lr-price{ font-size:14px; opacity:.9; white-space:nowrap; }
+.lr-cat{ font-size:12px; opacity:.6; margin-left:auto; }
+.lr-empty{ padding:10px 12px; color:#666; }
+</style>
+
+<script>
+(function(){
+  const input = document.getElementById('search');
+  const box   = document.getElementById('live-results');
+  if(!input || !box) return;
+
+  const endpoint = "{% url 'products_search' %}";
+  let t=null, ctrl=null;
+
+  function show(html){
+    box.innerHTML = html;
+    box.hidden = !html.trim();
+  }
+  function clearBox(){ show(""); }
+
+  function search(q){
+    if (ctrl) ctrl.abort();
+    ctrl = new AbortController();
+    const url = endpoint + "?q=" + encodeURIComponent(q||"");
+    fetch(url, {signal:ctrl.signal, headers:{'X-Requested-With':'fetch'}})
+      .then(r=>r.text()).then(show).catch(()=>{});
+  }
+
+  input.addEventListener('input', ()=>{
+    clearTimeout(t);
+    const q = input.value.trim();
+    if(!q){ clearBox(); return; }
+    t = setTimeout(()=>search(q), 220); // debounce
+  });
+
+  input.addEventListener('keydown', (e)=>{
+    if(e.key==='Escape'){ clearBox(); input.blur(); }
+  });
+
+  document.addEventListener('click', (e)=>{
+    const inside = e.target===input || box.contains(e.target);
+    if(!inside) clearBox();
+  });
+})();
+</script>

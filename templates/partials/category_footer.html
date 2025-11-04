@@ -4,8 +4,8 @@
 <section class="promo-1400">
   <div class="promo-1400__card">
     <p class="promo-1400__text">
-      Мы предлагаем индивидуальным специалистам по клинингу выгодные скидки и эксклюзивные условия на покупку товаров
-      из нашего ассортимента. Эти привилегии помогут вам оптимизировать затраты и обеспечить профессиональный
+      Мы предлагаем индивидуальным специалистам по клинингу<br> выгодные скидки и эксклюзивные условия на покупку товаров<br>
+      из нашего ассортимента. Эти привилегии помогут вам<br> оптимизировать затраты и обеспечить профессиональный<br>
       уровень обслуживания своим клиентам.
     </p>
   </div>
@@ -28,22 +28,24 @@
   /* сама карточка */
   .promo-1400__card{
     min-height: var(--promo-h);
-    background: linear-gradient(180deg, #FFD66E 0%, #FFBF4A 100%);
+    background: radial-gradient(51.97% 51.97% at 48.03% 50.14%, #FFCF86 0%, #FAD656 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */;
+
     border-radius: var(--radius);
     box-shadow: 0 8px 24px rgba(0,0,0,.08);
     border: 1px solid rgba(0,0,0,.06);
-    padding: 36px 48px;
+    padding: 36px 246px;
     display: flex;
     align-items: center;
+    justify-content: flex-end;
   }
 
   .promo-1400__text{
     max-width: 920px;              /* чтобы текст не «лип» к краям как в макете */
     margin: 0;
-    font-family: 'Muller-Regular', Arial, sans-serif;
-    font-size: 18px;
-    line-height: 1.55;
-    color: #ffffff;
+    font-family: 'mull-reg';
+    font-size: 24px;
+    line-height: 1;
+    color:rgba(255, 255, 255, 1);
   }
 </style>
 {% load static %}
@@ -79,14 +81,16 @@
   .brands-1400{
     width: var(--brands-container);
     max-width: var(--brands-container);
-    margin: 24px auto 40px;
+    margin: 118px auto 40px;
     font-family: 'Muller-Regular', Arial, sans-serif;
   }
 
   .brands-1400__title{
     margin: 0 0 14px 0;
-    font-size: 16px;
-    color: #111;
+    font-size: 24px;
+    font-weight: 500;
+    font-family: 'Muller-medium';
+    color: rgba(0, 0, 0, 1);
   }
 
   /* сетка 4 колонки, gap 30px — общая ширина ровно 1400px */

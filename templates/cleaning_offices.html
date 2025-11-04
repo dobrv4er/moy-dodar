@@ -14,8 +14,8 @@
     /* ====== доп.стили для новой страницы ====== */
     .page-wrap{ display:flex; flex-direction:column; align-items:center; }
     .page-container{ width:1400px; max-width:1400px; }
-    .breadcrumbs { margin:22px 0 8px; color:rgba(0,0,0,.6); font-family:'Muller-Regular'; font-size:14px; }
-    .page-h1 { font-family:'SGB'; font-size:46px; line-height:1.1; margin:10px 0 18px; color:#000; }
+    .breadcrumbs { margin:22px 0 8px; color:rgba(0,0,0,0.8); font-family:'mull-reg'; font-size:16px;text-decoration: none; }
+    .page-h1 { font-family:'Muller-medium'; font-size:48px; line-height:1; margin:10px 0 18px; color:rgba(0, 0, 0, 1); }
     .sort-inline { display:flex; justify-content:flex-end; margin:12px 0 24px; font-family:'Muller-Regular'; color:rgba(0,0,0,.6); }
 
     /* ====== МОЗАИКА КЛИЕНТОВ (без повторов) ====== */
@@ -28,6 +28,13 @@
       padding:24px 30px 32px; border-radius:16px;
        color:#fff;background: radial-gradient(50% 50% at 50% 50%, #2D008E 0%, #4700BA 100%);
 
+    }
+    hr{
+      margin: 1rem 0;
+      color: inherit;
+      border: 0;
+      border-top: var(--bs-border-width) solid;
+      opacity: 100;
     }
     .clients-commercial__tag{ font:400 16px/1 'mull-reg'; letter-spacing:.08em; text-transform:uppercase; opacity:50%; margin-bottom:14px;color: (255, 255, 255, 0.5) }
     .clients-commercial__title{ font:500 22px 'Muller-medium';line-height: 100%; margin:0; }
@@ -117,15 +124,16 @@
 
     <main class="page-wrap">
       <div class="page-container">
-
+        
         <nav class="breadcrumbs">
-          <a href="{% url 'home' %}">Главная</a> &nbsp;>&nbsp; Клининг &nbsp;>&nbsp; Уборка офисов, помещений и медицинских учреждений
+          <a style="text-decoration: none;color: inherit;" href="{% url 'home' %}">Главная</a> &nbsp;>&nbsp; Клининг &nbsp;>&nbsp; Уборка офисов, помещений и медицинских учреждений
         </nav>
-
+        <div style="display: flex;flex-direction: row;justify-content: space-between;align-items: flex-end;">
         <h1 class="page-h1">Уборка офисов, помещений<br>и медицинских учреждений</h1>
-
+        
         <div class="sort-inline">по умолчанию</div>
-
+        </div>
+        <hr style="border: 1px solid rgba(0, 0, 0, 1);margin-bottom: 55px;">
         <!-- ====== CLIENTS MOSAIC ====== -->
         <section class="clients-mosaic">
           <div class="clients-mosaic__grid">

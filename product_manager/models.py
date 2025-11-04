@@ -76,7 +76,23 @@ class Product(models.Model):
     name = models.CharField("Название товара", max_length=255)
     slug = models.SlugField("Слаг", max_length=255, blank=True)
     sku = models.CharField("Артикул", max_length=64, blank=True)
+
+    image = models.ImageField("Фото", upload_to="products/", blank=True, null=True)
+
+    # карточка/цены
+    on_sale = models.BooleanField("По акции", default=False)
+    old_price = models.DecimalField("Старая цена, ₽", max_digits=10, decimal_places=2, blank=True, null=True)
     price = models.DecimalField("Цена, ₽", max_digits=10, decimal_places=2, null=True, blank=True)
+
+    # НОВОЕ: контент страницы товара
+    short_facts = models.JSONField(
+        "Короткие факты (список строк)",
+        default=list, blank=True,
+        help_text="Каждый пункт с новой строки в админке."
+    )
+    description = models.TextField("Полное описание", blank=True)
+    volume_ml = models.IntegerField("Объём, мл", blank=True, null=True)
+    washes_count = models.IntegerField("Количество стирок/циклов", blank=True, null=True)
 
     class Meta:
         verbose_name = "Товар"
@@ -98,6 +114,8 @@ class Product(models.Model):
             parts.append(f"{pv.quality.name}: {pv.get_value_display()}")
         return "; ".join(parts) if parts else "—"
     attrs_summary.short_description = "Характеристики"
+
+
 
 
 class ProductAttribute(models.Model):
@@ -153,3 +171,19 @@ class ProductAttribute(models.Model):
         if dtype == QualityDataType.CHOICE:
             return self.option.value if self.option_id else ""
         return ""
+
+class ContactInfo(models.Model):
+    phone_main = models.CharField("Основной телефон", max_length=50)
+    phone_alt = models.CharField("Доп. телефон", max_length=50, blank=True)
+    address = models.CharField("Адрес", max_length=255)
+    schedule_note = models.CharField("Примечание к графику", max_length=255, blank=True)
+    work_hours = models.JSONField("Режим работы (список строк)", default=list, blank=True)
+    tg_handle = models.CharField("Telegram", max_length=50, blank=True)
+    email = models.EmailField("E-mail", blank=True)
+
+    class Meta:
+        verbose_name = "Контакты"
+        verbose_name_plural = "Контакты"
+
+    def __str__(self):
+        return "Контакты сайта"

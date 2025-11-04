@@ -1,0 +1,172 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Корзина</title>
+  {% include 'partials/_styles.html' %}
+  <style>
+    :root{
+      --page-w: 1400px;
+      --text: #0F0F14;
+      --muted: rgba(0,0,0,.55);
+      --brand: #2d008e;
+      --card-bg:#fff;
+      --card-shadow:0 1px 6px rgba(51,51,51,.08);
+      --radius-xl:16px;
+      --radius-md:10px;
+      --gap:24px;
+      --accent-grad: linear-gradient(180deg, #FAD656 0%, #FFCF86 100%);
+    }
+
+    .cart-wrap{display:flex; flex-direction:column; align-items:center;}
+    .cart-container{width:var(--page-w);max-width:100%;padding:0 16px;}
+
+    /* Хлебные крошки + заголовок */
+    .breadcrumbs{display:flex;align-items:center;margin:22px 0 8px;font-family:'mull-reg';font-size:14px;color:var(--muted);}
+    .breadcrumbs a{color:var(--muted);text-decoration:none;transition:opacity .2s ease;}
+    .breadcrumbs a:hover{opacity:.7;}
+
+    .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:8px 0 10px;}
+    .page-h1{margin:0;font-family:'Muller-medium';font-weight:500;font-size:48px;line-height:1;letter-spacing:-.02em;color:var(--text);}
+    .page-divider{position:relative;border:none;height:2px;background:#000;margin:8px 0 34px;opacity:.85;}
+    .page-divider:after{content:"";position:absolute;left:0;top:-6px;height:6px;width:160px;border-radius:6px;background:rgba(128,0,255,.12);filter:blur(14px);pointer-events:none;}
+
+    /* Таблица корзины — карточка */
+    .cart-card{background:var(--card-bg);box-shadow:var(--card-shadow);border-radius:var(--radius-xl);padding:12px;}
+    table.cart{width:100%;border-collapse:collapse;}
+    table.cart th, table.cart td{padding:14px;border-bottom:1px solid #eee;text-align:left;font-family:'mull-reg';}
+    table.cart th{font-weight:600;color:#111;}
+    table.cart td img{max-width:84px;max-height:84px;object-fit:contain;border-radius:10px;background:#fafafa;}
+    .prod-title{font-family:'mull-reg';font-size:18px;margin:0 0 6px;}
+    .prod-cat{font-size:12px;color:var(--muted);}
+    .qty-input{width:70px;padding:8px 10px;border:1px solid #ddd;border-radius:10px;font-family:'mull-reg';}
+    .cart-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+    .btn{background:var(--accent-grad);color:#000;border:none;border-radius:var(--radius-md);padding:12px 16px;cursor:pointer;font-family:'mull-reg';}
+    .btn-primary{background:var(--brand);color:#fff;}
+    .btn-outline{background:#fff;color:var(--brand);border:2px solid var(--brand);border-radius:var(--radius-md);padding:10px 14px;cursor:pointer;font-family:'mull-reg';}
+    .price{font-family:'mull-reg';font-size:18px;}
+    .line-total{font-family:'mull-reg';font-size:18px;}
+
+    /* Сетка: таблица + блок итогов */
+    .cart-grid{display:grid;grid-template-columns: 1fr 360px;gap:var(--gap);align-items:start;}
+    .summary{background:#fff;border-radius:var(--radius-xl);box-shadow:var(--card-shadow);padding:18px;position:sticky;top:18px;}
+    .summary h3{margin:0 0 12px;font-family:'mull-reg';font-weight:600;font-size:20px;}
+    .summary .row{display:flex;justify-content:space-between;margin:8px 0;font-family:'mull-reg';}
+    .summary .total{font-family:'mull-reg';font-size:22px;}
+    .summary .actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;}
+
+    .muted-link{color:var(--muted);text-decoration:none;}
+    .muted-link:hover{opacity:.8;}
+
+    @media (max-width: 1100px){
+      .cart-grid{grid-template-columns:1fr;}
+      .page-h1{font-size:36px;}
+      table.cart td:nth-child(2){min-width:220px;}
+    }
+    @media (max-width: 680px){
+      .page-h1{font-size:30px;}
+      table.cart th.hide-mob, table.cart td.hide-mob{display:none;}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    
+
+    <main class="cart-wrap">
+        {% include 'partials/_header.html' %}
+      <div class="cart-container">
+
+        <nav class="breadcrumbs">
+          <a href="{% url 'home' %}">Главная</a> &nbsp;&gt;&nbsp; Корзина
+        </nav>
+
+        <div class="page-head">
+          <h1 class="page-h1">Корзина</h1>
+          <div class="muted-link">по умолчанию</div>
+        </div>
+        <hr class="page-divider" />
+
+        {% if cart_items %}
+        <div class="cart-grid">
+
+          <!-- Левая колонка — таблица -->
+          <section class="cart-card">
+            <table class="cart">
+              <thead>
+                <tr>
+                  <th class="hide-mob">Фото</th>
+                  <th>Товар</th>
+                  <th>Цена</th>
+                  <th>Кол-во</th>
+                  <th>Сумма</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in cart_items %}
+                  {% with p=item.product %}
+                  <tr>
+                    <td class="hide-mob">
+                      {% if p.image %}<img src="{{ p.image.url }}" alt="{{ p.name }}">{% endif %}
+                    </td>
+                    <td>
+                      <div class="prod-title">{{ p.name }}</div>
+                      {% if p.category %}<div class="prod-cat">{{ p.category.name }}</div>{% endif %}
+                    </td>
+                    <td class="price">{{ item.price|floatformat:0 }} ₽</td>
+                    <td>
+                      <form action="{% url 'cart_set_qty' p.id %}" method="post" style="display:flex;gap:8px;align-items:center;">
+                        {% csrf_token %}
+                        <input class="qty-input" type="number" name="qty" min="1" value="{{ item.qty }}">
+                        <button class="btn" type="submit" title="Обновить количество">Обновить</button>
+                      </form>
+                    </td>
+                    <td class="line-total">{{ item.line_total|floatformat:0 }} ₽</td>
+                    <td>
+                      <form action="{% url 'cart_remove' p.id %}" method="post">
+                        {% csrf_token %}
+                        <button class="btn-outline" type="submit" title="Удалить товар">Удалить</button>
+                      </form>
+                    </td>
+                  </tr>
+                  {% endwith %}
+                {% endfor %}
+              </tbody>
+            </table>
+
+            <div class="cart-actions" style="margin-top:14px;">
+              <a href="{% url 'products' %}" class="btn-outline" style="text-decoration:none;">Продолжить покупки</a>
+              <form action="{% url 'cart_clear' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button class="btn-outline" type="submit">Очистить корзину</button>
+              </form>
+            </div>
+          </section>
+
+          <!-- Правая колонка — итоги -->
+          <aside class="summary">
+            <h3>Итого</h3>
+            <div class="row"><span>Товаров</span>{{ total_qty }}</div>
+            <div class="row total"><span>К оплате</span>{{ total_price|floatformat:0 }} ₽</div>
+            <div class="actions">
+              <button class="btn-primary btn" type="button" title="Оформление (заглушка)">Оформить заказ</button>
+              <a href="{% url 'products' %}" class="btn-outline" style="text-decoration:none;">Вернуться в каталог</a>
+            </div>
+          </aside>
+
+        </div>
+        {% else %}
+          <p style="margin:8px 0 18px;">Ваша корзина пуста.</p>
+          <a href="{% url 'products' %}" class="btn" style="text-decoration:none;">Перейти в каталог</a>
+        {% endif %}
+        <div style="margin-top: 150px;"></div>
+      </div>
+       {% include 'partials/_footer.html' %}
+    </main>
+
+   
+  </div>
+</body>
+</html>

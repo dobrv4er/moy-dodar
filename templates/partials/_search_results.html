@@ -1,0 +1,14 @@
+{# templates/partials/_search_results.html #}
+<ul class="live-results-list">
+  {% for p in results %}
+    <li class="live-result">
+      <a href="{% url 'product_detail' p.slug %}">
+        <span class="lr-title">{{ p.name }}</span>
+        {% if p.price %}<span class="lr-price">{{ p.price|floatformat:0 }} ₽</span>{% endif %}
+        <span class="lr-cat">{{ p.category.name }}</span>
+      </a>
+    </li>
+  {% empty %}
+    <li class="live-result lr-empty">Ничего не найдено</li>
+  {% endfor %}
+</ul>

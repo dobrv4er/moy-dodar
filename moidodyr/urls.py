@@ -25,9 +25,18 @@ urlpatterns = [
     path('', views.index, name='home'),
     path('cleaning/offices/', views.cleaning_offices, name='cleaning_offices'),
     # NEW:
+    path('products/search/', views.products_search, name='products_search'),
     path('cleaning/general-pricing/', views.cleaning_general_pricing, name='cleaning_general_pricing'),
     path('products/', views.products_list, name='products'),
     path('products/', views.products_list, name='products'),
+    path('product/<slug:slug>/', views.product_detail, name='product_detail'),
     path('products/<slug:slug>/', views.products_by_category, name='products_by_category'),
     path('contacts/', views.contacts, name='contacts'),
-] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+    path('cart/', views.cart_detail, name='cart_detail'),
+    path('cart/add/<int:product_id>/', views.cart_add, name='cart_add'),
+    path('cart/set/<int:product_id>/', views.cart_set_qty, name='cart_set_qty'),
+    path('cart/remove/<int:product_id>/', views.cart_remove, name='cart_remove'),
+    path('cart/clear/', views.cart_clear, name='cart_clear'),
+    
+] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)\
+  + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

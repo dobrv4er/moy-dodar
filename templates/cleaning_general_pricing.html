@@ -13,8 +13,8 @@
     /* Базовая сетка страницы — как в cleaning_offices */
     .page-wrap{ display:flex; flex-direction:column; align-items:center; }
     .page-container{ width:1400px; max-width:1400px; }
-    .breadcrumbs { margin:22px 0 8px; color:rgba(0,0,0,.6); font-family:'Muller-Regular'; font-size:14px; }
-    .page-h1 { font-family:'SGB'; font-size:46px; line-height:1.1; margin:10px 0 18px; color:#000; }
+    .breadcrumbs { margin:22px 0 8px; color:rgba(0,0,0,0.8); font-family:'mull-reg'; font-size:16px;text-decoration: none; }
+    .page-h1 { font-family:'Muller-medium'; font-size:48px; line-height:1; margin:10px 0 18px; color:rgba(0, 0, 0, 1); }
 
     /* ====== МОЗАИКА УСЛУГ (оформление как в clients-*) ====== */
     .services-mosaic{ width:1400px; margin:0 auto; }
@@ -40,6 +40,13 @@
       padding:24px 30px 36px; border-radius:16px;
       background: radial-gradient(50% 50% at 50% 50%, #2D008E 0%, #4700BA 100%);
       color:#fff;
+    }
+    hr{
+      margin: 1rem 0;
+      color: inherit;
+      border: 0;
+      border-top: var(--bs-border-width) solid;
+      opacity: 100;
     }
     .srv-pricing__tag{ font:400 16px/1 'mull-reg'; letter-spacing:.08em; text-transform:uppercase; opacity:50%; margin-bottom:14px; }
     .srv-pricing__title{ font:500 22px 'Muller-medium'; line-height:100%; margin:0; }
@@ -79,16 +86,17 @@
     }
 
     /* ====== ПРО-БЛОК (карточка) — фон как в offices */
-    .pro-offer{ width:1400px; margin:24px auto 24px; }
+    .pro-offer{ width:1400px; margin:24px auto 24px;margin-bottom: 128px; }
     .pro-offer__card{
       width:1400px; height:349px; border-radius:22px; box-sizing:border-box;
-      background: radial-gradient(50% 50% at 50% 50%, #2D008E 0%, #4700BA 100%);
-      color:#fff; display:flex; align-items:center; justify-content:center; padding:0 114px;
+      background: radial-gradient(50% 50% at 50% 50%, #4700BA 0%, #2D008E 100%);
+
+      color:#fff; display:flex; align-items:center; justify-content:right; padding: 0 240px;
     }
     .pro-offer__text{
-      margin:0; max-width:920px; text-align:center;
-      font-family:'Muller-Regular', Montserrat, Arial, sans-serif;
-      font-weight:400; font-size:24px; line-height:1; letter-spacing:0; opacity:.96;
+      margin:0; max-width:920px; 
+      font-family:'mull-reg';
+      font-weight:400; font-size:24px; line-height:1; letter-spacing:0; 
     }
 
     /* ====== Блок «Гарантии и сотрудники» — типографика в стиле offices */
@@ -118,9 +126,13 @@
     <main class="page-wrap">
       <div class="page-container">
         <nav class="breadcrumbs">
-          <a href="{% url 'home' %}">Главная</a> &nbsp;>&nbsp; Клининг &nbsp;>&nbsp; Генеральная уборка и стоимость
+          <a style="text-decoration: none;color: inherit;" href="{% url 'home' %}">Главная</a> &nbsp;&gt;&nbsp; Клининг &nbsp;&gt;&nbsp; Уборка частных домов и коттеджей
         </nav>
-        <h1 class="page-h1">Генеральная уборка<br>и расчёт стоимости</h1>
+        <div style="display: flex;flex-direction: row;justify-content: space-between;align-items: flex-end;">
+        <h1 class="page-h1">Уборка частных домов и коттеджей</h1>
+        <div class="sort-inline" style="margin-bottom: 18px;">по умолчанию</div>
+        </div>
+        <hr style="border: 1px solid rgba(0, 0, 0, 1);margin-bottom: 55px;">
 
         <section class="services-mosaic">
           <div class="services-mosaic__stage">
@@ -224,9 +236,9 @@
     <section class="pro-offer" aria-label="Партнёрское предложение">
       <div class="pro-offer__card">
         <p class="pro-offer__text">
-          Мы предлагаем индивидуальным специалистам по клинингу выгодные скидки и эксклюзивные условия
-          на покупку товаров из нашего ассортимента. Эти привилегии помогут вам оптимизировать затраты
-          и обеспечить профессиональный уровень обслуживания своим клиентам.
+          Мы предлагаем индивидуальным специалистам по клинингу <br>выгодные скидки и эксклюзивные условия
+          на покупку товаров<br> из нашего ассортимента. Эти привилегии помогут вам<br> оптимизировать затраты
+          и обеспечить профессиональный<br> уровень обслуживания своим клиентам.
         </p>
       </div>
     </section>
