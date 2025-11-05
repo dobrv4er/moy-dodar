@@ -12,28 +12,8 @@
 </head>
 <body>
   <div class="container" style="min-width: 1400px;padding: 0;">
-    <header class="header">
-      <div style="width: 149px;height: 23px;margin-right: 16px; ;"><img src="{% static 'imgfolder/logo.png' %}" alt="logo"></div>
-      <div class="search">
-        <input id="search" type="search" list="search-suggestions" placeholder="Поиск по сайту" autocomplete="off"/>
-        <datalist id="search-suggestions">
-          <option value="Кирпич">
-          <option value="фасад">
-          <option value="камень">
-      </datalist>
-      </div>
-      <div class="nav-list">
-        <li><a href="{% url 'products' %}" class="nav-link"><p class="text-nav">Продукция</p></a></li>
-        <li><a href="#" class="nav-link"><p class="text-nav">клининг</p></a></li>
-        <li><a href="#" class="nav-link"><p class="text-nav">вопросы-ответы</p></a></li>
-        <li><a href="{% url 'contacts' %}" class="nav-link"><p class="text-nav">контакты</p></a></li>
-      </div>
-      <div style="display: flex;flex-direction: row;gap: 8px;">
-        <button class="buttons"><img src="{% static 'imgfolder/header1.svg' %}" alt=""></button>
-        <button class="buttons"><img src="{% static 'imgfolder/header2.svg' %}" alt=""></button>
-        <button class="buttons"><img src="{% static 'imgfolder/header3.svg' %}" alt=""></button>
-      </div>
-    </header>
+    {% include 'partials/_header.html' %}
+
     <div class="cards">
       <div class="card"><img style="width: 232px;height: 141px; position: absolute;left: 2px;top: 60px;" src="{% static 'imgfolder/card1.png' %}" alt=""><p  class="card-text" > История торговой <br>марки Persil</p></div>
       <div class="card"><img style="width: 154px;height: 154px;position: absolute;left: 25px;top: 32px; " src="{% static 'imgfolder/card2.png' %}" alt=""><p class="card-text">Свежесть<br> от Вернель</p></div>
@@ -46,9 +26,9 @@
       <div style="display: flex;flex-direction: row;align-items: center; position: absolute;left: 75px;top: 100px;"><img class="" src="{% static 'imgfolder/slide.png' %}" alt=""><img  src="{% static 'imgfolder/M.png' %}" alt=""><p style=" font-family: 'SGB';font-size: 120px;font-weight: 700;line-height: 120%;color: rgba(250, 214, 86, 1);">ой </p><img  src="{% static 'imgfolder/D.png' %}" alt=""><p class="gradient-text">одыр </p></div>
       <p style="font-family: 'Muller-Regular';font-size: 18px;color: rgba(210, 216, 252, 1);line-height: 100%;font-weight: 400;position: absolute;left: 75px;top:250px ;">Наша миссия — обеспечивать чистоту и комфорт, предлагая клиентам<br> качественные и надёжные средства, созданные с применением передовых <br>международных технологий и соответствующие современным стандартам.<br> Мы предоставляем свободу выбора, делая доступными инновационные<br> продукты, основанные на последних мировых достижениях и полностью<br> соответствующие потребностям и ожиданиям наших клиентов</p>
       <div class="card-slider" style="position: absolute;right: 78px;top: 75px;"><p class="text-card-slider-1">Более 1000 продуктов, которые созданы для того,<br> чтобы вернуть вашему дому прежний облик и блеск,<br> доступны к заказу прямо сейчас</p>
-      <button class="text-card-slider-2" ><p >Перейти в каталог</p></button><button style="position: absolute;left: 428px;top:144px ;background: none;color: inherit;border: none;padding: 0;font: inherit;cursor: pointer;outline: inherit;"><img  src="{% static 'imgfolder/card-slider.png' %}" alt=""></button></div>
+      <button class="text-card-slider-2" onclick="window.location.href='/products/bytovaya-himiya/'"><p >Перейти в каталог</p></button><button style="position: absolute;left: 428px;top:144px ;background: none;color: inherit;border: none;padding: 0;font: inherit;cursor: pointer;outline: inherit;"><img  src="{% static 'imgfolder/card-slider.png' %}" alt=""></button></div>
       <div class="card-slider" style="position: absolute;right: 78px;bottom: 41px;"><P class="text-card-slider-1">Комплекс услуг в области профессиональной<br> уборки помещений</P>
-      <button class="text-card-slider-2"><p >Перейти в каталог</p></button><button style="position: absolute;left: 428px;top:144px ;background: none;color: inherit;border: none;padding: 0;font: inherit;cursor: pointer;outline: inherit;"><img  src="{% static 'imgfolder/card-slider.png' %}" alt=""></button></div>
+      <button class="text-card-slider-2" onclick="window.location.href='/cleaning/general-pricing/'"><p >Перейти в каталог</p></button><button style="position: absolute;left: 428px;top:144px ;background: none;color: inherit;border: none;padding: 0;font: inherit;cursor: pointer;outline: inherit;"><img  src="{% static 'imgfolder/card-slider.png' %}" alt=""></button></div>
     <div class="slider">
       <div class="slides">
         <div class="slide">

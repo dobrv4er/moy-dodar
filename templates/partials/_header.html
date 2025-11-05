@@ -12,12 +12,14 @@
   </div>
   <div class="nav-list">
     <li><a href="{% url 'products' %}" class="nav-link"><p class="text-nav">Продукция</p></a></li>
-    <li><a href="#" class="nav-link"><p class="text-nav">клининг</p></a></li>
-    <li><a href="#" class="nav-link"><p class="text-nav">вопросы-ответы</p></a></li>
+    <li><a href="{% url 'cleaning_offices' %}" class="nav-link"><p class="text-nav">клининг</p></a></li>
+    <li><a href="{% url 'contacts' %}" class="nav-link"><p class="text-nav">вопросы-ответы</p></a></li>
     <li><a href="{% url 'contacts' %}" class="nav-link"><p class="text-nav">контакты</p></a></li>
   </div>
   <div style="display:flex;flex-direction:row;gap:8px;">
-    <button class="buttons"><img src="{% static 'imgfolder/header1.svg' %}" alt=""></button>
+    <a href="{% url 'products' %}" class="buttons" aria-label="Каталог">
+    <img src="{% static 'imgfolder/header1.svg' %}" alt="">
+  </a>
     <!-- Корзина -->
   <a href="{% url 'cart_detail' %}" class="buttons" style="position:relative;display:inline-block;">
     <img src="{% static 'imgfolder/header2.svg' %}" alt="Корзина">
@@ -35,7 +37,9 @@
   </a>
     
     
-    <button class="buttons"><img src="{% static 'imgfolder/header3.svg' %}" alt=""></button>
+    <a href="{% url 'contacts' %}" class="buttons" aria-label="Контакты">
+    <img src="{% static 'imgfolder/header3.svg' %}" alt="">
+  </a>
   </div>
 </header>
 <style>

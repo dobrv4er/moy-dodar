@@ -74,7 +74,7 @@ class Product(models.Model):
         Category, on_delete=models.PROTECT, related_name="products", verbose_name="Категория"
     )
     name = models.CharField("Название товара", max_length=255)
-    slug = models.SlugField("Слаг", max_length=255, blank=True)
+    slug = models.SlugField("Слаг", max_length=255, blank=True, unique=True)
     sku = models.CharField("Артикул", max_length=64, blank=True)
 
     image = models.ImageField("Фото", upload_to="products/", blank=True, null=True)
